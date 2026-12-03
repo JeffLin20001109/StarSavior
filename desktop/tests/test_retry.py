@@ -30,7 +30,7 @@ class RetryTests(unittest.TestCase):
         app.config, app.dir, app.data, app.data_status = {'data_url': 'x', 'data_max_age_hours': 12}, None, None, ''
         app._closing, app._pending_frame = False, 'frame'
         app._retry_now = FakeEvent(app)
-        app.translations = mock.Mock(refresh=mock.Mock(return_value='譯文表'))
+        app.translations = mock.Mock(refresh=mock.Mock(return_value='官方中文表'))
         data = mock.Mock(cards=[], journey_count=lambda: 0)
         outcomes = [RuntimeError('certificate has expired'), RuntimeError('again'), (data, '已從網站更新資料')]
 
@@ -55,7 +55,7 @@ class RetryTests(unittest.TestCase):
         app.config, app.dir, app.data, app.data_status = {'data_url': 'x', 'data_max_age_hours': 12}, None, None, ''
         app._closing, app._pending_frame = False, None
         app._retry_now = FakeEvent(app)
-        app.translations = mock.Mock(refresh=mock.Mock(return_value='譯文表'))
+        app.translations = mock.Mock(refresh=mock.Mock(return_value='官方中文表'))
         old, new = mock.Mock(cards=[], journey_count=lambda: 1), mock.Mock(cards=[], journey_count=lambda: 2)
         calls = []
 

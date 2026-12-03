@@ -1,6 +1,6 @@
 name: Publish translations
 
-# 譯文表改了就上傳到固定網址，exe 與 APK 啟動時會自動下載，不用重新打包。
+# 官方中文表改了就上傳到固定網址，exe 與 APK 啟動時會自動下載，不用重新打包。
 # https://github.com/<owner>/<repo>/releases/download/translations/translations_zh.json
 
 on:
@@ -34,6 +34,6 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           gh release view translations >/dev/null 2>&1 || \
-            gh release create translations --target "$GITHUB_SHA" --title "譯文表（程式自動下載）" \
+            gh release create translations --target "$GITHUB_SHA" --title "官方中文表（程式自動下載）" \
               --notes "StarSavior 旅程助手（Windows 與 Android）啟動時會自動下載這裡的 translations_zh.json。"
           gh release upload translations shared/translations_zh.json --clobber

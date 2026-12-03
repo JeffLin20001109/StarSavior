@@ -19,8 +19,8 @@ import java.net.URL
 import java.net.URLEncoder
 
 /**
- * 網站資料、譯文表、卡圖的下載與本機快取（對應 Windows 版 data.py、translations.py、translate.py）。
- * 與 Windows 版使用同一份網站 JSON 與同一份線上譯文表。
+ * 網站資料、官方中文表、卡圖的下載與本機快取（對應 Windows 版 data.py、translations.py、translate.py）。
+ * 與 Windows 版使用同一份網站 JSON 與同一份線上官方中文表。
  */
 class Repository(private val context: Context) {
     @Volatile var data: GameData? = null
@@ -105,29 +105,29 @@ class Repository(private val context: Context) {
         try {
             context.assets.open("translations_zh.json").bufferedReader().use { table.putAll(TableTranslator.parseTable(it.readText())) }
         } catch (e: Exception) {
-            Log.w(TAG, "無法讀取內建譯文表", e)
+            Log.w(TAG, "無法讀取內建官方中文表", e)
         }
         val cache = File(context.filesDir, "translations_zh.json")
         if (cache.exists()) runCatching { table.putAll(TableTranslator.parseTable(cache.readText())) }
-        translationStatus = "譯文表：${table.size} 句"
+        translationStatus = "官方中文表：${table.size} 句"
         return table
     }
 
-    /** 下載最新譯文表（每 6 小時，或強制）；失敗時保留現有內容。 */
+    /** 下載最新官方中文表（每 6 小時，或強制）；失敗時保留現有內容。 */
     private fun refreshTranslations(force: Boolean) {
         if (!force && translationCache.exists() && System.currentTimeMillis() - translationCache.lastModified() < TRANSLATION_MAX_AGE_MS) return
         try {
             val text = httpGet(TRANSLATIONS_URL)
             val table = TableTranslator.parseTable(text)
-            require(table.isNotEmpty()) { "譯文表是空的" }
+            require(table.isNotEmpty()) { "官方中文表是空的" }
             val untranslated = table.values.count { v -> v.any { it in '가'..'힣' } }
-            require(untranslated <= table.size * 0.2) { "譯文表含有大量未翻譯的韓文" }
+            require(untranslated <= table.size * 0.2) { "官方中文表含有大量未翻譯的韓文" }
             translationCache.writeText(text)
             translator.table = translator.table + table
-            translationStatus = "譯文表已更新：${translator.table.size} 句"
+            translationStatus = "官方中文表已更新：${translator.table.size} 句"
         } catch (e: Exception) {
-            Log.w(TAG, "下載譯文表失敗", e)
-            translationStatus = "譯文表使用本機版本（${translator.table.size} 句）"
+            Log.w(TAG, "下載官方中文表失敗", e)
+            translationStatus = "官方中文表使用本機版本（${translator.table.size} 句）"
         }
     }
 
@@ -191,7 +191,7 @@ class Repository(private val context: Context) {
 
         fun httpGet(url: String): String = String(httpBytes(url), Charsets.UTF_8)
 
-        /** 譯文表沒有的句子才用 Google 翻譯暫時補上。 */
+        /** 官方中文表沒有的句子才用 Google 翻譯暫時補上。 */
         fun googleTranslate(text: String): String {
             val q = URLEncoder.encode(text, "UTF-8")
             val body = httpGet("https://translate.googleapis.com/translate_a/single?client=gtx&dt=t&sl=ko&tl=zh-TW&q=$q")

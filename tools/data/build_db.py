@@ -8,7 +8,7 @@ stat_potentials、journey_buffs），程式不需要為了換資料來源而改�
 合併規則（以遊戲內部編號對應兩個來源）：
 - 兩站都有、選項與獎勵一致 → 用 arcana-db 的版本（有「多選一」的獎勵、韓文、繁中、遊戲內日期）。
 - 兩站都有但遊戲已改版（選項或獎勵不同）→ 用 starsavior-db 的版本，選項文字相同者沿用 arcana-db 的多語系。
-- 只有 starsavior-db 有 → 用 starsavior-db 的版本（只有英文，繁中名稱由我們的譯文表補上）。
+- 只有 starsavior-db 有 → 用 starsavior-db 的版本（只有英文，繁中名稱由我們的官方中文表補上）。
 - 只有 arcana-db 有 → 保留。
 """
 import json

@@ -65,7 +65,7 @@ def main(output):
     Path(output).with_name('multi_variants.json').write_text(
         json.dumps(multi, ensure_ascii=False, indent=1), encoding='utf-8')
     print(f'{len(multi)} events with several variants')
-    # 譯文表還沒有的句子：補翻後加進 shared/translations_zh.json 即可（push 後自動發佈）
+    # 官方中文表還沒有的句子：補翻後加進 shared/translations_zh.json 即可（push 後自動發佈）
     table_path = Path(__file__).resolve().parents[2] / 'shared' / 'translations_zh.json'
     table = json.loads(table_path.read_text(encoding='utf-8'))
     missing = [r for r in rows if r['ko'] not in table]

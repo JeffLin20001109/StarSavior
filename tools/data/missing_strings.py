@@ -1,4 +1,4 @@
-"""列出合併後資料庫中，譯文表（shared/translations_zh.json）還沒有的原文（韓文或英文）。
+"""列出合併後資料庫中，官方中文表（shared/translations_zh.json）還沒有的原文（韓文或英文）。
 
 用法：python tools/data/missing_strings.py <journey_data.json> <輸出檔 missing.json>
 輸出每筆 {"source": 原文, "en": 英文, "kind": 用途}，補翻後加進 shared/translations_zh.json 即可。

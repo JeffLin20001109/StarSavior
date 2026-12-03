@@ -1,6 +1,6 @@
 name: Dump Korean strings
 
-# 下載網站資料，更新 shared/strings/：全部韓文字串、多版本事件、譯文表還缺的句子
+# 下載網站資料，更新 shared/strings/：全部韓文字串、多版本事件、官方中文表還缺的句子
 on:
   workflow_dispatch:
   push:

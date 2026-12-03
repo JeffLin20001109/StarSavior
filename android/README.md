@@ -1,6 +1,6 @@
 # StarSavior 旅程助手（Android 版）
 
-和 Windows 版相同的功能：在遊戲上方顯示懸浮的「旅」按鈕，點一下就辨識目前畫面的旅程事件／阿爾克那事件，並以繁體中文（遊戲官方繁中，與 Windows 版共用同一份譯文表）顯示每個選項的效果。
+和 Windows 版相同的功能：在遊戲上方顯示懸浮的「旅」按鈕，點一下就辨識目前畫面的旅程事件／阿爾克那事件，並以繁體中文（遊戲官方繁中，與 Windows 版共用同一份官方中文表）顯示每個選項的效果。
 
 ## 安裝與使用
 
@@ -23,7 +23,7 @@
 
 | 模組 | 內容 |
 |---|---|
-| `core/` | 純 Kotlin，與平台無關：事件判斷、比對事件資料、排版（顏色、摺疊）、譯文表。由 Windows 版 Python 移植，測試會讀 `shared/golden` 的預期結果，確保兩個版本輸出完全相同。 |
+| `core/` | 純 Kotlin，與平台無關：事件判斷、比對事件資料、排版（顏色、摺疊）、官方中文表。由 Windows 版 Python 移植，測試會讀 `shared/golden` 的預期結果，確保兩個版本輸出完全相同。 |
 | `app/` | Android：懸浮按鈕與結果小窗、MediaProjection 螢幕擷取、ML Kit 中文文字辨識、OpenCV SIFT 卡圖比對、資料下載與快取。 |
 
 | 功能 | Windows 版 | Android 版 |
@@ -32,7 +32,7 @@
 | 擷取畫面 | Windows 截圖 | MediaProjection |
 | 文字辨識 | RapidOCR | Google ML Kit 中文模型（內建，不需連網） |
 | 卡圖比對 | OpenCV SIFT | OpenCV Android SIFT |
-| 事件資料、譯文表、卡圖 | 本專案 release 的 `journey_data.json`、`translations_zh.json`、`card-images` | 相同 |
+| 事件資料、官方中文表、卡圖 | 本專案 release 的 `journey_data.json`、`translations_zh.json`、`card-images` | 相同 |
 
 ## 開發
 

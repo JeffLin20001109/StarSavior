@@ -66,17 +66,17 @@ def _deepl(text, key):
 
 
 def load_table():
-    """exe 內建的官方譯文表（原文 → 遊戲官方繁中）；線上更新見 translations.TranslationStore。"""
+    """exe 內建的官方中文表（原文 → 遊戲官方繁中）；線上更新見 translations.TranslationStore。"""
     from .translations import BUNDLED, read
     return read(BUNDLED) or {}
 
 
 class Translator:
-    """翻譯優先順序：設定檔 ko_glossary → 官方譯文表（線上更新）→ 機器翻譯快取 → 線上機器翻譯。"""
+    """翻譯優先順序：設定檔 ko_glossary → 官方中文表（線上更新）→ 機器翻譯快取 → 線上機器翻譯。"""
 
     def __init__(self, config, cache_path=None, backend=None, table=None):
         self.config = config
-        # 測試注入假翻譯時預設不使用內建譯文表，以免結果被譯文表取代
+        # 測試注入假翻譯時預設不使用內建官方中文表，以免結果被官方中文表取代
         self.table = table if table is not None else ({} if backend else load_table())
         self.cache_path = Path(cache_path) if cache_path else None
         self.backend = backend  # 測試時可注入假的翻譯函式

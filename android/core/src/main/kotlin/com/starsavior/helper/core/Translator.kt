@@ -11,7 +11,7 @@ interface Translator {
 }
 
 /**
- * 翻譯優先順序：使用者自訂 → 官方譯文表（取自遊戲解包資料）→ 機器翻譯（fallback，可為 null）。
+ * 翻譯優先順序：使用者自訂 → 官方中文表（取自遊戲解包資料）→ 機器翻譯（fallback，可為 null）。
  * fallback 失敗時保留韓文。對應 desktop/journey_helper/translate.py。
  */
 class TableTranslator(
@@ -54,7 +54,7 @@ class TableTranslator(
     }
 
     companion object {
-        /** 解析譯文表：接受 {韓文: 中文} 或 {"translations": {...}}。 */
+        /** 解析官方中文表：接受 {韓文: 中文} 或 {"translations": {...}}。 */
         fun parseTable(text: String): Map<String, String> {
             var obj = parseJson(text).obj() ?: return emptyMap()
             obj["translations"].obj()?.let { obj = it }

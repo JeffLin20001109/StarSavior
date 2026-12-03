@@ -15,7 +15,7 @@ DEFAULTS = {
     'data_max_age_hours': 12,
     # 卡圖網址的基準（資料裡沒有圖片網址的舊卡片才會用到）
     'site_url': 'https://star-savior-arcana-db.pages.dev',
-    # 官方譯文表（純 JSON，取自遊戲解包資料）；更新這個檔就能補上新事件的翻譯，不用重新打包 exe
+    # 官方中文表（純 JSON，取自遊戲解包資料）；更新這個檔就能補上新事件的翻譯，不用重新打包 exe
     'translations_url': 'https://github.com/JeffLin20001109/StarSavior/releases/download/translations/translations_zh.json',
     'translations_max_age_hours': 6,
     # 啟動時檢查程式本身有沒有新版本（只有正式版 exe 會檢查；設成 '' 就不檢查）
@@ -46,7 +46,7 @@ DEFAULTS = {
 
 
 # 舊版的預設用語；使用者沒改過的話自動換成新的預設值
-# 舊的譯文表網址（專案搬到 StarSavior repo 之前）；設定檔裡是這個值就自動換成新網址
+# 舊的官方中文表網址（專案搬到 StarSavior repo 之前）；設定檔裡是這個值就自動換成新網址
 OLD_TRANSLATION_URLS = {
     'https://github.com/JeffLin20001109/Deity1109/releases/download/translations/translations_zh.json',
 }
